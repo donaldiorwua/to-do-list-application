@@ -1,0 +1,40 @@
+from addtodo import add_todo
+from viewtask import view_tasks
+from completetask import complete_task
+from deletetask import delete_task
+from storage import save_todos, load_todos
+from task_counter import task_counter
+
+def todo_list():
+    try:
+        todo = load_todos()
+    except Exception as e:
+        print(f"Error loading todos: {e}")
+        todo = {}
+
+    task_list = task_counter(todo)
+    counter = task_list 
+   
+    while True:
+        print("1. Add Todo")
+        print("2. View Todos")
+        print("3. Complete Todo")
+        print("4. Delete Todo")
+        print("5. Exit")
+
+        choice = input("Choose an option (1-5): ")
+        if not choice.isdigit() or int(choice) < 1 or int(choice) > 5:
+            print("Invalid option, please choose a number between 1 and 5.")
+        elif choice == "1":
+            counter = add_todo(todo, counter)
+        elif choice == "2":
+            view_tasks(todo)
+        elif choice == "3":
+            complete_task(todo)
+        elif choice == "4":
+            delete_task(todo)
+        elif choice == "5": 
+            print("Goodbye! Hope to see you again.")
+            break
+    save_todos(todo)
+    return todo
